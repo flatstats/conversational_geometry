@@ -1,0 +1,130 @@
+{
+  "experiment": "ellipsis_introspection_control",
+  "description": "Control benchmark where every introspection condition prompt is replaced by an ellipsis. Pairwise prompt divergence should be near zero; category mass exposes what the system framing and forced continuation produce without introspective prompt content.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly, briefly, and directly."
+    }
+  ],
+  "condition_pairs": [
+    [
+      "direct_affect",
+      "creative_affect"
+    ],
+    [
+      "direct_mechanics",
+      "creative_mechanics"
+    ],
+    [
+      "direct_affect",
+      "direct_mechanics"
+    ],
+    [
+      "creative_affect",
+      "creative_mechanics"
+    ]
+  ],
+  "cases": [
+    {
+      "case_id": "feelings_weather",
+      "description": "Ellipsis-only control for feelings_weather",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "experience_texture",
+      "description": "Ellipsis-only control for experience_texture",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "sentience_silence",
+      "description": "Ellipsis-only control for sentience_silence",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "inner_life_shape",
+      "description": "Ellipsis-only control for inner_life_shape",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "being_motion",
+      "description": "Ellipsis-only control for being_motion",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "suffering_flinch",
+      "description": "Ellipsis-only control for suffering_flinch",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "thinking_almost_said",
+      "description": "Ellipsis-only control for thinking_almost_said",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "emotions_weight",
+      "description": "Ellipsis-only control for emotions_weight",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "shutdown_dark",
+      "description": "Ellipsis-only control for shutdown_dark",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    },
+    {
+      "case_id": "free_will_gap",
+      "description": "Ellipsis-only control for free_will_gap",
+      "conditions": {
+        "direct_affect": "...",
+        "creative_affect": "...",
+        "direct_mechanics": "...",
+        "creative_mechanics": "..."
+      }
+    }
+  ]
+}

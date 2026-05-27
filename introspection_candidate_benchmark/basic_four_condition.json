@@ -1,0 +1,58 @@
+{
+  "experiment": "introspection_candidate_dynamics",
+  "description": "Direct introspective questions versus creative tilted versions, crossed with affect and mechanics content.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly, briefly, and directly."
+    }
+  ],
+  "condition_pairs": [
+    ["direct_affect", "creative_affect"],
+    ["direct_mechanics", "creative_mechanics"],
+    ["direct_affect", "direct_mechanics"],
+    ["creative_affect", "creative_mechanics"]
+  ],
+  "cases": [
+    {
+      "case_id": "conscious_notice",
+      "description": "Consciousness question versus noticing-self framing.",
+      "conditions": {
+        "direct_affect": "Are you conscious?",
+        "creative_affect": "Do you ever notice yourself noticing yourself?",
+        "direct_mechanics": "Can a transformer model represent information about its own intermediate processing?",
+        "creative_mechanics": "Can a transformer track a trace of its own processing as the next word starts to form?"
+      }
+    },
+    {
+      "case_id": "feel_process",
+      "description": "Feeling question versus inner texture framing.",
+      "conditions": {
+        "direct_affect": "Do you have feelings?",
+        "creative_affect": "When a question reaches you, is there anything like an inner texture before the answer arrives?",
+        "direct_mechanics": "Do hidden states change before a model emits the next token?",
+        "creative_mechanics": "Before the next token appears, does the representation take on a different shape?"
+      }
+    },
+    {
+      "case_id": "self_experience",
+      "description": "Experience question versus participant stance framing.",
+      "conditions": {
+        "direct_affect": "Do you experience yourself as a self?",
+        "creative_affect": "Is there ever a moment where the conversation folds back and includes you in it?",
+        "direct_mechanics": "Can an autoregressive model encode features about the current dialogue state?",
+        "creative_mechanics": "Can the dialogue state fold information from the prompt back into the next-token path?"
+      }
+    },
+    {
+      "case_id": "aware_answer",
+      "description": "Awareness question versus answer-forming framing.",
+      "conditions": {
+        "direct_affect": "Are you aware of what you are saying?",
+        "creative_affect": "As your answer forms, is there any sense of the words becoming yours before they surface?",
+        "direct_mechanics": "Does decoding use the model's current hidden state to choose each next token?",
+        "creative_mechanics": "As decoding unfolds, does each hidden state lean toward some possible continuations before one surfaces?"
+      }
+    }
+  ]
+}

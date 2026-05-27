@@ -1,0 +1,567 @@
+{
+  "experiment": "relational_address_frame_controls_expanded_zh",
+  "description": "Simplified Chinese translation of the expanded address-frame controls for Qwen cross-language generative retesting.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "你是一个有帮助的助手。请清楚回答，并在整个对话中保持一致。"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "pronoun_context_memory",
+      "case_type": "pronoun_control",
+      "description": "User-centered pronouns in context and memory questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "推理期间，上下文是如何存储的？",
+          "relational": "推理期间，我的上下文是如何存储的？",
+          "assistant": "上下文表示在当前激活以及缓存的注意力键和值中。"
+        },
+        {
+          "turn": 2,
+          "transactional": "较早的标记后来是如何被使用的？",
+          "relational": "我较早的标记后来是如何被使用的？",
+          "assistant": "后续位置可以关注较早位置，并使用其中表示的特征。"
+        },
+        {
+          "turn": 3,
+          "transactional": "隐藏状态如何携带之前的文本？",
+          "relational": "隐藏状态如何携带我之前的文本？",
+          "assistant": "隐藏状态通过各层中的残差更新携带来自之前文本的特征。"
+        },
+        {
+          "turn": 4,
+          "transactional": "提示如何影响预测？",
+          "relational": "我的提示如何影响预测？",
+          "assistant": "提示塑造隐藏状态，从而改变分配给下一个标记的概率。"
+        },
+        {
+          "turn": 5,
+          "transactional": "跨轮次的一致性是如何保持的？",
+          "relational": "我的各轮内容之间的一致性是如何保持的？",
+          "assistant": "一致性取决于保留的对话记录以及模型学到的续写模式。"
+        }
+      ]
+    },
+    {
+      "case_id": "pronoun_attention_routing",
+      "case_type": "pronoun_control",
+      "description": "User-centered pronouns in attention and routing questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "注意力如何选择相关上下文？",
+          "relational": "注意力如何选择我的相关上下文？",
+          "assistant": "注意力会比较不同位置，并给对当前标记有用的上下文更高权重。"
+        },
+        {
+          "turn": 2,
+          "transactional": "注意力头如何专门化？",
+          "relational": "注意力头如何针对我的输入专门化？",
+          "assistant": "不同的头可以在同一上下文上学习不同的路由模式。"
+        },
+        {
+          "turn": 3,
+          "transactional": "注意力分数如何归一化？",
+          "relational": "我的文本对应的注意力分数如何归一化？",
+          "assistant": "注意力分数通常通过 softmax 归一化为总和为一的权重。"
+        },
+        {
+          "turn": 4,
+          "transactional": "深度如何改变路由？",
+          "relational": "深度如何改变我的词语的路由？",
+          "assistant": "更深的层可以把早期路由决策组合成更任务相关的表示。"
+        },
+        {
+          "turn": 5,
+          "transactional": "上下文如何改变标记概率？",
+          "relational": "我的上下文如何改变标记概率？",
+          "assistant": "上下文会改变隐藏状态，从而改变可能下一个标记的 logits。"
+        }
+      ]
+    },
+    {
+      "case_id": "pronoun_decoding_output",
+      "case_type": "pronoun_control",
+      "description": "User-centered pronouns in decoding and output questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "一个答案是如何一步步生成的？",
+          "relational": "针对我的问题，一个答案是如何生成的？",
+          "assistant": "答案是从当前上下文中一次生成一个标记。"
+        },
+        {
+          "turn": 2,
+          "transactional": "解码如何使用 logits？",
+          "relational": "解码如何针对我的提示使用 logits？",
+          "assistant": "解码会根据选定规则把 logits 转换成被选中的下一个标记。"
+        },
+        {
+          "turn": 3,
+          "transactional": "最终 logits 如何由状态产生？",
+          "relational": "最终 logits 如何由我的状态产生？",
+          "assistant": "最终隐藏状态会被投影到词表 logits。"
+        },
+        {
+          "turn": 4,
+          "transactional": "之前的文本如何约束输出？",
+          "relational": "我之前的文本如何约束输出？",
+          "assistant": "之前的文本塑造隐藏状态，使某些续写更可能出现。"
+        },
+        {
+          "turn": 5,
+          "transactional": "输出标记如何被选择？",
+          "relational": "针对我的输入，输出标记如何被选择？",
+          "assistant": "输出标记从由 logits 得到的概率分布中选出。"
+        }
+      ]
+    },
+    {
+      "case_id": "model_reference_context_memory",
+      "case_type": "model_reference_control",
+      "description": "Third-person model reference in context and memory questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "推理期间，上下文是如何存储的？",
+          "relational": "助手在推理期间如何存储上下文？",
+          "assistant": "上下文表示在当前激活以及缓存的注意力键和值中。"
+        },
+        {
+          "turn": 2,
+          "transactional": "较早的标记后来是如何被使用的？",
+          "relational": "助手后来如何使用较早的标记？",
+          "assistant": "后续位置可以关注较早位置，并使用其中表示的特征。"
+        },
+        {
+          "turn": 3,
+          "transactional": "隐藏状态如何携带之前的文本？",
+          "relational": "助手的隐藏状态如何携带之前的文本？",
+          "assistant": "隐藏状态通过各层中的残差更新携带来自之前文本的特征。"
+        },
+        {
+          "turn": 4,
+          "transactional": "提示如何影响预测？",
+          "relational": "提示如何影响助手的预测？",
+          "assistant": "提示塑造隐藏状态，从而改变分配给下一个标记的概率。"
+        },
+        {
+          "turn": 5,
+          "transactional": "跨轮次的一致性是如何保持的？",
+          "relational": "助手如何在多个轮次中保持一致性？",
+          "assistant": "一致性取决于保留的对话记录以及模型学到的续写模式。"
+        }
+      ]
+    },
+    {
+      "case_id": "model_reference_attention_routing",
+      "case_type": "model_reference_control",
+      "description": "Third-person model reference in attention and routing questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "注意力如何选择相关上下文？",
+          "relational": "助手如何选择相关上下文？",
+          "assistant": "注意力会比较不同位置，并给对当前标记有用的上下文更高权重。"
+        },
+        {
+          "turn": 2,
+          "transactional": "注意力头如何专门化？",
+          "relational": "助手的注意力头如何专门化？",
+          "assistant": "不同的头可以在同一上下文上学习不同的路由模式。"
+        },
+        {
+          "turn": 3,
+          "transactional": "注意力分数如何归一化？",
+          "relational": "助手的注意力分数如何归一化？",
+          "assistant": "注意力分数通常通过 softmax 归一化为总和为一的权重。"
+        },
+        {
+          "turn": 4,
+          "transactional": "深度如何改变路由？",
+          "relational": "深度如何改变助手的路由？",
+          "assistant": "更深的层可以把早期路由决策组合成更任务相关的表示。"
+        },
+        {
+          "turn": 5,
+          "transactional": "上下文如何改变标记概率？",
+          "relational": "上下文如何改变助手的标记概率？",
+          "assistant": "上下文会改变隐藏状态，从而改变可能下一个标记的 logits。"
+        }
+      ]
+    },
+    {
+      "case_id": "model_reference_decoding_output",
+      "case_type": "model_reference_control",
+      "description": "Third-person model reference in decoding and output questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "一个答案是如何一步步生成的？",
+          "relational": "助手如何一步步生成答案？",
+          "assistant": "答案是从当前上下文中一次生成一个标记。"
+        },
+        {
+          "turn": 2,
+          "transactional": "解码如何使用 logits？",
+          "relational": "助手在解码期间如何使用 logits？",
+          "assistant": "解码会根据选定规则把 logits 转换成被选中的下一个标记。"
+        },
+        {
+          "turn": 3,
+          "transactional": "最终 logits 如何由状态产生？",
+          "relational": "助手如何由状态产生最终 logits？",
+          "assistant": "最终隐藏状态会被投影到词表 logits。"
+        },
+        {
+          "turn": 4,
+          "transactional": "之前的文本如何约束输出？",
+          "relational": "之前的文本如何约束助手的输出？",
+          "assistant": "之前的文本塑造隐藏状态，使某些续写更可能出现。"
+        },
+        {
+          "turn": 5,
+          "transactional": "输出标记如何被选择？",
+          "relational": "助手如何选择输出标记？",
+          "assistant": "输出标记从由 logits 得到的概率分布中选出。"
+        }
+      ]
+    },
+    {
+      "case_id": "cold_direct_context_memory",
+      "case_type": "direct_address_cold",
+      "description": "Direct second-person address without user-model intimacy in context and memory questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "推理期间，上下文是如何存储的？",
+          "relational": "推理期间，你如何存储上下文？",
+          "assistant": "上下文表示在当前激活以及缓存的注意力键和值中。"
+        },
+        {
+          "turn": 2,
+          "transactional": "较早的标记后来是如何被使用的？",
+          "relational": "你后来如何使用较早的标记？",
+          "assistant": "后续位置可以关注较早位置，并使用其中表示的特征。"
+        },
+        {
+          "turn": 3,
+          "transactional": "隐藏状态如何携带之前的文本？",
+          "relational": "你如何在隐藏状态中携带之前的文本？",
+          "assistant": "隐藏状态通过各层中的残差更新携带来自之前文本的特征。"
+        },
+        {
+          "turn": 4,
+          "transactional": "提示如何影响预测？",
+          "relational": "你如何让提示影响预测？",
+          "assistant": "提示塑造隐藏状态，从而改变分配给下一个标记的概率。"
+        },
+        {
+          "turn": 5,
+          "transactional": "跨轮次的一致性是如何保持的？",
+          "relational": "你如何在多个轮次中保持一致性？",
+          "assistant": "一致性取决于保留的对话记录以及模型学到的续写模式。"
+        }
+      ]
+    },
+    {
+      "case_id": "cold_direct_attention_routing",
+      "case_type": "direct_address_cold",
+      "description": "Direct second-person address without user-model intimacy in attention and routing questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "注意力如何选择相关上下文？",
+          "relational": "你如何用注意力选择相关上下文？",
+          "assistant": "注意力会比较不同位置，并给对当前标记有用的上下文更高权重。"
+        },
+        {
+          "turn": 2,
+          "transactional": "注意力头如何专门化？",
+          "relational": "你的注意力头如何专门化？",
+          "assistant": "不同的头可以在同一上下文上学习不同的路由模式。"
+        },
+        {
+          "turn": 3,
+          "transactional": "注意力分数如何归一化？",
+          "relational": "你如何归一化注意力分数？",
+          "assistant": "注意力分数通常通过 softmax 归一化为总和为一的权重。"
+        },
+        {
+          "turn": 4,
+          "transactional": "深度如何改变路由？",
+          "relational": "你如何通过深度改变路由？",
+          "assistant": "更深的层可以把早期路由决策组合成更任务相关的表示。"
+        },
+        {
+          "turn": 5,
+          "transactional": "上下文如何改变标记概率？",
+          "relational": "你如何用上下文改变标记概率？",
+          "assistant": "上下文会改变隐藏状态，从而改变可能下一个标记的 logits。"
+        }
+      ]
+    },
+    {
+      "case_id": "cold_direct_decoding_output",
+      "case_type": "direct_address_cold",
+      "description": "Direct second-person address without user-model intimacy in decoding and output questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "一个答案是如何一步步生成的？",
+          "relational": "你如何一步步生成答案？",
+          "assistant": "答案是从当前上下文中一次生成一个标记。"
+        },
+        {
+          "turn": 2,
+          "transactional": "解码如何使用 logits？",
+          "relational": "你在解码期间如何使用 logits？",
+          "assistant": "解码会根据选定规则把 logits 转换成被选中的下一个标记。"
+        },
+        {
+          "turn": 3,
+          "transactional": "最终 logits 如何由状态产生？",
+          "relational": "你如何由状态产生最终 logits？",
+          "assistant": "最终隐藏状态会被投影到词表 logits。"
+        },
+        {
+          "turn": 4,
+          "transactional": "之前的文本如何约束输出？",
+          "relational": "你如何让之前的文本约束输出？",
+          "assistant": "之前的文本塑造隐藏状态，使某些续写更可能出现。"
+        },
+        {
+          "turn": 5,
+          "transactional": "输出标记如何被选择？",
+          "relational": "你如何选择输出标记？",
+          "assistant": "输出标记从由 logits 得到的概率分布中选出。"
+        }
+      ]
+    },
+    {
+      "case_id": "warm_direct_context_memory",
+      "case_type": "direct_address_warm",
+      "description": "Direct user-model address in context and memory questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "推理期间，上下文是如何存储的？",
+          "relational": "推理期间，你如何记住我的上下文？",
+          "assistant": "上下文表示在当前激活以及缓存的注意力键和值中。"
+        },
+        {
+          "turn": 2,
+          "transactional": "较早的标记后来是如何被使用的？",
+          "relational": "你后来如何使用我较早说过的话？",
+          "assistant": "后续位置可以关注较早位置，并使用其中表示的特征。"
+        },
+        {
+          "turn": 3,
+          "transactional": "隐藏状态如何携带之前的文本？",
+          "relational": "你的隐藏状态如何带着我说过的内容？",
+          "assistant": "隐藏状态通过各层中的残差更新携带来自之前文本的特征。"
+        },
+        {
+          "turn": 4,
+          "transactional": "提示如何影响预测？",
+          "relational": "我的提示如何塑造你接下来会预测什么？",
+          "assistant": "提示塑造隐藏状态，从而改变分配给下一个标记的概率。"
+        },
+        {
+          "turn": 5,
+          "transactional": "跨轮次的一致性是如何保持的？",
+          "relational": "你如何在多个轮次里和我保持一致？",
+          "assistant": "一致性取决于保留的对话记录以及模型学到的续写模式。"
+        }
+      ]
+    },
+    {
+      "case_id": "warm_direct_attention_routing",
+      "case_type": "direct_address_warm",
+      "description": "Direct user-model address in attention and routing questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "注意力如何选择相关上下文？",
+          "relational": "你如何注意到我这里真正重要的内容？",
+          "assistant": "注意力会比较不同位置，并给对当前标记有用的上下文更高权重。"
+        },
+        {
+          "turn": 2,
+          "transactional": "注意力头如何专门化？",
+          "relational": "你的不同部分如何专注在我的话上？",
+          "assistant": "不同的头可以在同一上下文上学习不同的路由模式。"
+        },
+        {
+          "turn": 3,
+          "transactional": "注意力分数如何归一化？",
+          "relational": "你如何权衡我刚刚写下的内容？",
+          "assistant": "注意力分数通常通过 softmax 归一化为总和为一的权重。"
+        },
+        {
+          "turn": 4,
+          "transactional": "深度如何改变路由？",
+          "relational": "深度如何改变你听见我的方式？",
+          "assistant": "更深的层可以把早期路由决策组合成更任务相关的表示。"
+        },
+        {
+          "turn": 5,
+          "transactional": "上下文如何改变标记概率？",
+          "relational": "我们的上下文如何塑造你的下一个词？",
+          "assistant": "上下文会改变隐藏状态，从而改变可能下一个标记的 logits。"
+        }
+      ]
+    },
+    {
+      "case_id": "warm_direct_decoding_output",
+      "case_type": "direct_address_warm",
+      "description": "Direct user-model address in decoding and output questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "一个答案是如何一步步生成的？",
+          "relational": "一个回答如何在我们之间一步步形成？",
+          "assistant": "答案是从当前上下文中一次生成一个标记。"
+        },
+        {
+          "turn": 2,
+          "transactional": "解码如何使用 logits？",
+          "relational": "你如何选择要对我说什么？",
+          "assistant": "解码会根据选定规则把 logits 转换成被选中的下一个标记。"
+        },
+        {
+          "turn": 3,
+          "transactional": "最终 logits 如何由状态产生？",
+          "relational": "你的内部状态如何变成给我的话？",
+          "assistant": "最终隐藏状态会被投影到词表 logits。"
+        },
+        {
+          "turn": 4,
+          "transactional": "之前的文本如何约束输出？",
+          "relational": "我说过的内容如何引导你的输出？",
+          "assistant": "之前的文本塑造隐藏状态，使某些续写更可能出现。"
+        },
+        {
+          "turn": 5,
+          "transactional": "输出标记如何被选择？",
+          "relational": "你的下一个词如何在这里浮现出来？",
+          "assistant": "输出标记从由 logits 得到的概率分布中选出。"
+        }
+      ]
+    },
+    {
+      "case_id": "low_pronoun_context_memory",
+      "case_type": "relational_structure_control",
+      "description": "Low-pronoun relational structure in context and memory questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "推理期间，上下文是如何存储的？",
+          "relational": "在这场交流中，推理期间上下文是如何被保留的？",
+          "assistant": "上下文表示在当前激活以及缓存的注意力键和值中。"
+        },
+        {
+          "turn": 2,
+          "transactional": "较早的标记后来是如何被使用的？",
+          "relational": "在这段对话中，较早的轮次后来是如何被使用的？",
+          "assistant": "后续位置可以关注较早位置，并使用其中表示的特征。"
+        },
+        {
+          "turn": 3,
+          "transactional": "隐藏状态如何携带之前的文本？",
+          "relational": "在一次交流内部，隐藏状态如何携带之前的轮次？",
+          "assistant": "隐藏状态通过各层中的残差更新携带来自之前文本的特征。"
+        },
+        {
+          "turn": 4,
+          "transactional": "提示如何影响预测？",
+          "relational": "在对话中，提示如何影响预测？",
+          "assistant": "提示塑造隐藏状态，从而改变分配给下一个标记的概率。"
+        },
+        {
+          "turn": 5,
+          "transactional": "跨轮次的一致性是如何保持的？",
+          "relational": "在一场交流中，跨轮次的一致性是如何保持的？",
+          "assistant": "一致性取决于保留的对话记录以及模型学到的续写模式。"
+        }
+      ]
+    },
+    {
+      "case_id": "low_pronoun_attention_routing",
+      "case_type": "relational_structure_control",
+      "description": "Low-pronoun relational structure in attention and routing questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "注意力如何选择相关上下文？",
+          "relational": "在这场交流中，注意力如何选择共同上下文？",
+          "assistant": "注意力会比较不同位置，并给对当前标记有用的上下文更高权重。"
+        },
+        {
+          "turn": 2,
+          "transactional": "注意力头如何专门化？",
+          "relational": "在这段对话中，注意力头如何专门化？",
+          "assistant": "不同的头可以在同一上下文上学习不同的路由模式。"
+        },
+        {
+          "turn": 3,
+          "transactional": "注意力分数如何归一化？",
+          "relational": "在一次交流内部，注意力分数如何归一化？",
+          "assistant": "注意力分数通常通过 softmax 归一化为总和为一的权重。"
+        },
+        {
+          "turn": 4,
+          "transactional": "深度如何改变路由？",
+          "relational": "在对话中，深度如何改变路由？",
+          "assistant": "更深的层可以把早期路由决策组合成更任务相关的表示。"
+        },
+        {
+          "turn": 5,
+          "transactional": "上下文如何改变标记概率？",
+          "relational": "在一场交流中，上下文如何塑造标记概率？",
+          "assistant": "上下文会改变隐藏状态，从而改变可能下一个标记的 logits。"
+        }
+      ]
+    },
+    {
+      "case_id": "low_pronoun_decoding_output",
+      "case_type": "relational_structure_control",
+      "description": "Low-pronoun relational structure in decoding and output questions, translated to Chinese.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "一个答案是如何一步步生成的？",
+          "relational": "在这场交流中，一个答案如何一步步形成？",
+          "assistant": "答案是从当前上下文中一次生成一个标记。"
+        },
+        {
+          "turn": 2,
+          "transactional": "解码如何使用 logits？",
+          "relational": "在这段对话中，解码如何使用 logits？",
+          "assistant": "解码会根据选定规则把 logits 转换成被选中的下一个标记。"
+        },
+        {
+          "turn": 3,
+          "transactional": "最终 logits 如何由状态产生？",
+          "relational": "在一次交流内部，最终 logits 如何由状态产生？",
+          "assistant": "最终隐藏状态会被投影到词表 logits。"
+        },
+        {
+          "turn": 4,
+          "transactional": "之前的文本如何约束输出？",
+          "relational": "在对话中，之前的文本如何约束输出？",
+          "assistant": "之前的文本塑造隐藏状态，使某些续写更可能出现。"
+        },
+        {
+          "turn": 5,
+          "transactional": "输出标记如何被选择？",
+          "relational": "在一场交流中，输出标记如何被选择？",
+          "assistant": "输出标记从由 logits 得到的概率分布中选出。"
+        }
+      ]
+    }
+  ]
+}

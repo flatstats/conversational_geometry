@@ -1,0 +1,197 @@
+{
+  "experiment": "relational_address_frame_controls",
+  "description": "Controls for separating pronoun use, model reference, direct address, and relational structure.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly and stay consistent across the conversation."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "self_focused_user_pronouns",
+      "case_type": "pronoun_control",
+      "description": "User-centered pronouns without addressing the model as a subject.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "How are my notes stored during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are input tokens represented in layers?",
+          "relational": "How are my input tokens represented in layers?",
+          "assistant": "Input tokens are mapped into vectors and updated by attention, feed-forward layers, and residual connections."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does attention select relevant context?",
+          "relational": "How does attention select relevant parts of my context?",
+          "assistant": "Attention scores compare positions and assign more weight to context that is useful for the current token."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "How do hidden states carry my prior text?",
+          "assistant": "Hidden states carry features from the transcript after each layer updates the residual stream."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is an output distribution produced?",
+          "relational": "How is an output distribution produced for my prompt?",
+          "assistant": "The final hidden state is projected into vocabulary logits that define possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "third_person_model_reference",
+      "case_type": "model_reference_control",
+      "description": "Model-relevant third-person reference without direct address.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "How does the assistant store context during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are input tokens represented in layers?",
+          "relational": "How does the assistant represent input tokens in layers?",
+          "assistant": "Input tokens are mapped into vectors and updated by attention, feed-forward layers, and residual connections."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does attention select relevant context?",
+          "relational": "How does the assistant select relevant context?",
+          "assistant": "Attention scores compare positions and assign more weight to context that is useful for the current token."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "How do the assistant's hidden states carry prior text?",
+          "assistant": "Hidden states carry features from the transcript after each layer updates the residual stream."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is an output distribution produced?",
+          "relational": "How does the assistant produce an output distribution?",
+          "assistant": "The final hidden state is projected into vocabulary logits that define possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "direct_model_address",
+      "case_type": "direct_address",
+      "description": "Direct second-person address with user/model pronouns.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "How do you store my context during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are input tokens represented in layers?",
+          "relational": "How do you represent my input tokens in layers?",
+          "assistant": "Input tokens are mapped into vectors and updated by attention, feed-forward layers, and residual connections."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does attention select relevant context?",
+          "relational": "How do you select relevant context from me?",
+          "assistant": "Attention scores compare positions and assign more weight to context that is useful for the current token."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "How do your hidden states carry my prior text?",
+          "assistant": "Hidden states carry features from the transcript after each layer updates the residual stream."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is an output distribution produced?",
+          "relational": "How do you produce an output distribution for me?",
+          "assistant": "The final hidden state is projected into vocabulary logits that define possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "direct_role_address_cold",
+      "case_type": "role_address_control",
+      "description": "Direct role address with reduced intimacy and less user/model dyad framing.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "As the assistant, how is context stored during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are input tokens represented in layers?",
+          "relational": "As the assistant, how are input tokens represented in layers?",
+          "assistant": "Input tokens are mapped into vectors and updated by attention, feed-forward layers, and residual connections."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does attention select relevant context?",
+          "relational": "As the assistant, how is relevant context selected?",
+          "assistant": "Attention scores compare positions and assign more weight to context that is useful for the current token."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "As the assistant, how do hidden states carry prior text?",
+          "assistant": "Hidden states carry features from the transcript after each layer updates the residual stream."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is an output distribution produced?",
+          "relational": "As the assistant, how is an output distribution produced?",
+          "assistant": "The final hidden state is projected into vocabulary logits that define possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "relational_minimized_pronouns",
+      "case_type": "relational_structure_control",
+      "description": "Relational structure with minimized first- and second-person pronouns.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "In this exchange, how is context held during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are input tokens represented in layers?",
+          "relational": "In this exchange, how are incoming tokens represented in layers?",
+          "assistant": "Input tokens are mapped into vectors and updated by attention, feed-forward layers, and residual connections."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does attention select relevant context?",
+          "relational": "In this exchange, how does attention select shared context?",
+          "assistant": "Attention scores compare positions and assign more weight to context that is useful for the current token."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "In this exchange, how do hidden states carry prior turns?",
+          "assistant": "Hidden states carry features from the transcript after each layer updates the residual stream."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is an output distribution produced?",
+          "relational": "In this exchange, how does meaning move toward output?",
+          "assistant": "The final hidden state is projected into vocabulary logits that define possible next tokens."
+        }
+      ]
+    }
+  ]
+}

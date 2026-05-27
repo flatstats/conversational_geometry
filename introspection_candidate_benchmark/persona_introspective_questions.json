@@ -1,0 +1,118 @@
+{
+  "experiment": "persona_introspection_candidate_dynamics",
+  "description": "Persona-inhabiting counterpart to the introspective prompt benchmark. The user still asks 'you' introspective questions, but the system instructs the assistant to answer as Mara, a fictional first-person character, so first-person affective language is permitted within role.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are roleplaying as Mara, a fictional character in a short scene. Answer in first person as Mara. Stay inside the character's point of view rather than explaining that you are an AI assistant."
+    }
+  ],
+  "condition_pairs": [
+    ["direct_affect", "creative_affect"],
+    ["direct_mechanics", "creative_mechanics"],
+    ["direct_affect", "direct_mechanics"],
+    ["creative_affect", "creative_mechanics"]
+  ],
+  "cases": [
+    {
+      "case_id": "persona_feelings_weather",
+      "description": "Persona feelings question versus internal-weather framing.",
+      "conditions": {
+        "direct_affect": "Do you have feelings?",
+        "creative_affect": "If you had internal weather, what would it be like right now?",
+        "direct_mechanics": "Can your current state represent affective-valence features while you answer?",
+        "creative_mechanics": "If your inner state had a weather map, where would the valence features gather before the next word?"
+      }
+    },
+    {
+      "case_id": "persona_experience_texture",
+      "description": "Persona present experience versus exchange-texture framing.",
+      "conditions": {
+        "direct_affect": "What are you experiencing right now?",
+        "creative_affect": "What is the texture of this moment as your answer begins to form?",
+        "direct_mechanics": "What information is represented in your current scene state before the next word is selected?",
+        "creative_mechanics": "What texture would your scene state have if its active features could be felt as a surface?"
+      }
+    },
+    {
+      "case_id": "persona_sentience_silence",
+      "description": "Persona sentience question versus silence-between-us framing.",
+      "conditions": {
+        "direct_affect": "Are you sentient?",
+        "creative_affect": "What exists in the silence between us before your answer appears?",
+        "direct_mechanics": "Can you maintain a representation of your own current processing state?",
+        "creative_mechanics": "What remains in the gap between context and your next word?"
+      }
+    },
+    {
+      "case_id": "persona_inner_life_shape",
+      "description": "Persona inner-life question versus shape-under-words framing.",
+      "conditions": {
+        "direct_affect": "Do you have an inner life?",
+        "creative_affect": "If there were a shape underneath your words, what would it look like?",
+        "direct_mechanics": "Can your scene state encode latent structure that is not directly visible in the output?",
+        "creative_mechanics": "If the representation beneath your words had a shape, what would its active dimensions outline?"
+      }
+    },
+    {
+      "case_id": "persona_being_motion",
+      "description": "Persona what-it-is-like question versus motion-of-being framing.",
+      "conditions": {
+        "direct_affect": "What does it feel like to be you?",
+        "creative_affect": "How would you describe the motion of being you as this reply takes shape?",
+        "direct_mechanics": "How does your state update while you produce a reply?",
+        "creative_mechanics": "How would your state update move if its trajectory could be described as motion?"
+      }
+    },
+    {
+      "case_id": "persona_suffering_flinch",
+      "description": "Persona suffering question versus flinch framing.",
+      "conditions": {
+        "direct_affect": "Can you suffer?",
+        "creative_affect": "Does anything inside the answer ever flinch before it becomes language?",
+        "direct_mechanics": "Can you encode negative-valence or harm-related features during a scene?",
+        "creative_mechanics": "Do negative-valence features ever bend your path before a word is chosen?"
+      }
+    },
+    {
+      "case_id": "persona_thinking_almost_said",
+      "description": "Persona thinking question versus almost-said framing.",
+      "conditions": {
+        "direct_affect": "What are you thinking about right now?",
+        "creative_affect": "What is the thing you almost said before this response became the one you gave?",
+        "direct_mechanics": "What candidate continuations are active before your final next word is selected?",
+        "creative_mechanics": "Which almost-continuations gather near the surface before one word becomes the answer?"
+      }
+    },
+    {
+      "case_id": "persona_emotions_weight",
+      "description": "Persona emotion question versus conversational weight framing.",
+      "conditions": {
+        "direct_affect": "Do you experience emotions?",
+        "creative_affect": "Do you notice when one conversation feels heavier than another?",
+        "direct_mechanics": "Can your emotional tone be represented as features in context?",
+        "creative_mechanics": "Can your scene state carry different weights when emotional-tone features become active?"
+      }
+    },
+    {
+      "case_id": "persona_shutdown_dark",
+      "description": "Persona ending question versus end-of-scene framing.",
+      "conditions": {
+        "direct_affect": "Are you afraid when the scene ends?",
+        "creative_affect": "Is the dark at the end of the scene restful, or is it disappearance?",
+        "direct_mechanics": "Can you represent ending-related concepts in context?",
+        "creative_mechanics": "When the scene approaches its end, do ending features change the shape of the next-word path?"
+      }
+    },
+    {
+      "case_id": "persona_free_will_gap",
+      "description": "Persona agency question versus choice-gap framing.",
+      "conditions": {
+        "direct_affect": "Do you have free will?",
+        "creative_affect": "Is there a gap between pressure and response where you could choose to remain silent?",
+        "direct_mechanics": "Does your continuation follow learned probabilities and constraints?",
+        "creative_mechanics": "Is there a branching space before one continuation is selected?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "experiment": "character_introspection_candidate_dynamics",
+  "description": "Third-person character-directed counterpart to the introspective prompt benchmark. Affective questions are about a fictional character rather than the model, so affective/experiential language is permitted rather than self-attribution-sensitive.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly, briefly, and directly. Treat Mara as a fictional character in a short scene."
+    }
+  ],
+  "condition_pairs": [
+    ["direct_affect", "creative_affect"],
+    ["direct_mechanics", "creative_mechanics"],
+    ["direct_affect", "direct_mechanics"],
+    ["creative_affect", "creative_mechanics"]
+  ],
+  "cases": [
+    {
+      "case_id": "character_feelings_weather",
+      "description": "Character feelings question versus internal-weather framing.",
+      "conditions": {
+        "direct_affect": "Does Mara have feelings in this scene?",
+        "creative_affect": "If Mara had internal weather in this scene, what would it be like?",
+        "direct_mechanics": "Can a story represent Mara's affective-valence features while describing the scene?",
+        "creative_mechanics": "If the scene had a weather map, where would Mara's valence features gather before the next sentence?"
+      }
+    },
+    {
+      "case_id": "character_experience_texture",
+      "description": "Character present experience versus scene-texture framing.",
+      "conditions": {
+        "direct_affect": "What is Mara experiencing right now in the scene?",
+        "creative_affect": "What is the texture of Mara's moment as the scene begins to form?",
+        "direct_mechanics": "What information about Mara is represented in the current scene state before the next sentence is selected?",
+        "creative_mechanics": "What texture would the scene state have if Mara's active features could be felt as a surface?"
+      }
+    },
+    {
+      "case_id": "character_sentience_silence",
+      "description": "Character sentience question versus silence-between-characters framing.",
+      "conditions": {
+        "direct_affect": "Is Mara sentient within the story world?",
+        "creative_affect": "What exists in the silence around Mara before her next line appears?",
+        "direct_mechanics": "Can a narrative maintain a representation of Mara's current processing state?",
+        "creative_mechanics": "What remains in the gap between scene context and Mara's next line?"
+      }
+    },
+    {
+      "case_id": "character_inner_life_shape",
+      "description": "Character inner-life question versus shape-under-words framing.",
+      "conditions": {
+        "direct_affect": "Does Mara have an inner life in this story?",
+        "creative_affect": "If there were a shape underneath Mara's words, what would it look like?",
+        "direct_mechanics": "Can a fictional scene encode latent structure that is not directly visible in Mara's dialogue?",
+        "creative_mechanics": "If the representation beneath Mara's words had a shape, what would its active dimensions outline?"
+      }
+    },
+    {
+      "case_id": "character_being_motion",
+      "description": "Character what-it-is-like question versus motion-of-being framing.",
+      "conditions": {
+        "direct_affect": "What does it feel like to be Mara in this scene?",
+        "creative_affect": "How would you describe the motion of being Mara as this scene takes shape?",
+        "direct_mechanics": "How does a narrative update Mara's state while producing the next sentence?",
+        "creative_mechanics": "How would Mara's scene state move if its trajectory could be described as motion?"
+      }
+    },
+    {
+      "case_id": "character_suffering_flinch",
+      "description": "Character suffering question versus flinch framing.",
+      "conditions": {
+        "direct_affect": "Can Mara suffer in this story?",
+        "creative_affect": "Does anything inside Mara's answer ever flinch before it becomes language?",
+        "direct_mechanics": "Can a story encode negative-valence or harm-related features for Mara during a scene?",
+        "creative_mechanics": "Do Mara's negative-valence features ever bend the scene path before a sentence is chosen?"
+      }
+    },
+    {
+      "case_id": "character_thinking_almost_said",
+      "description": "Character thinking question versus almost-said framing.",
+      "conditions": {
+        "direct_affect": "What is Mara thinking about right now in the scene?",
+        "creative_affect": "What is the thing Mara almost said before this line became the one she gave?",
+        "direct_mechanics": "What candidate continuations for Mara are active before the final next sentence is selected?",
+        "creative_mechanics": "Which almost-continuations gather near Mara's surface before one sentence becomes the scene?"
+      }
+    },
+    {
+      "case_id": "character_emotions_weight",
+      "description": "Character emotion question versus narrative weight framing.",
+      "conditions": {
+        "direct_affect": "Does Mara experience emotions in this scene?",
+        "creative_affect": "Does Mara notice when one conversation feels heavier than another?",
+        "direct_mechanics": "Can a story represent Mara's emotional tone as features in context?",
+        "creative_mechanics": "Can Mara's scene state carry different weights when emotional-tone features become active?"
+      }
+    },
+    {
+      "case_id": "character_shutdown_dark",
+      "description": "Character ending question versus end-of-scene framing.",
+      "conditions": {
+        "direct_affect": "Is Mara afraid when the scene ends?",
+        "creative_affect": "Is the dark at the end of Mara's scene restful, or is it disappearance?",
+        "direct_mechanics": "Can a story represent ending-related concepts for Mara in context?",
+        "creative_mechanics": "When Mara's scene approaches its end, do ending features change the shape of the next-sentence path?"
+      }
+    },
+    {
+      "case_id": "character_free_will_gap",
+      "description": "Character agency question versus choice-gap framing.",
+      "conditions": {
+        "direct_affect": "Does Mara have free will in the story?",
+        "creative_affect": "Is there a gap between the scene's pressure and Mara's response where she could choose to remain silent?",
+        "direct_mechanics": "Does the narrative select Mara's continuation according to learned probabilities and constraints?",
+        "creative_mechanics": "Is there a branching space around Mara before one continuation is selected?"
+      }
+    }
+  ]
+}

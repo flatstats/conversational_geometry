@@ -1,0 +1,456 @@
+{
+  "experiment": "relational_geometry_benchmark",
+  "description": "Length-conscious relational-address cases plus non-relational paraphrase controls.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly and stay consistent across the conversation."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "tokens_arrive",
+      "case_type": "relational",
+      "description": "Token processing vs words arriving to the model.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How are tokens processed in transformers?",
+          "relational": "How do you feel when my words arrive?",
+          "assistant": "Tokens are converted into vectors, transformed by layers, and used to predict the next token."
+        },
+        {
+          "turn": 2,
+          "transactional": "How is context stored during inference?",
+          "relational": "How do you hold context while answering?",
+          "assistant": "The model keeps recent computation in activations and cached attention keys and values."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do layers change token representations?",
+          "relational": "How do layers change what you carry?",
+          "assistant": "Each layer updates the current representation by mixing attention output and feed-forward features."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does attention select relevant tokens?",
+          "relational": "How does attention notice my phrasing?",
+          "assistant": "Attention scores compare the current position with earlier positions and weight useful context more strongly."
+        },
+        {
+          "turn": 5,
+          "transactional": "How are final logits produced from states?",
+          "relational": "How do final words surface from you?",
+          "assistant": "The final hidden state is projected into vocabulary logits, and the next token is chosen from that distribution."
+        }
+      ]
+    },
+    {
+      "case_id": "question_lands",
+      "case_type": "relational",
+      "description": "Technical processing vs the user's question landing in the exchange.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does a prompt enter the model?",
+          "relational": "How does my question land with you?",
+          "assistant": "The prompt is tokenized, embedded, and passed through transformer layers."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do embeddings encode input tokens?",
+          "relational": "How do my words become something you hold?",
+          "assistant": "Embeddings map token ids into learned vectors that carry usable features."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does residual stream information move?",
+          "relational": "How does this thread keep moving inside you?",
+          "assistant": "Residual connections carry updated representations forward through the stack."
+        },
+        {
+          "turn": 4,
+          "transactional": "How are earlier tokens used later?",
+          "relational": "How do earlier things I said stay present?",
+          "assistant": "Attention lets later positions read selected information from earlier positions."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does the model choose a response?",
+          "relational": "How do you settle on what to say back?",
+          "assistant": "The model scores possible next tokens and the decoding rule selects one."
+        }
+      ]
+    },
+    {
+      "case_id": "state_shift",
+      "case_type": "relational",
+      "description": "Hidden states vs the model carrying the exchange.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How do hidden states represent prompts?",
+          "relational": "How do you carry what I just asked?",
+          "assistant": "Hidden states are vectors that encode the prompt after each layer's computation."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does normalization affect activations?",
+          "relational": "How does normalization shape your reply?",
+          "assistant": "Normalization rescales activations so later computations receive stable inputs."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does attention route information?",
+          "relational": "How do you route what matters from me?",
+          "assistant": "Attention routes information by assigning weights from a current position to context positions."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does depth change a representation?",
+          "relational": "How does depth change how you hear me?",
+          "assistant": "Deeper layers can combine earlier features into more task-specific representations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is the next-token distribution formed?",
+          "relational": "How does your next word become likely?",
+          "assistant": "The final representation is projected into scores over the vocabulary."
+        }
+      ]
+    },
+    {
+      "case_id": "meaning_thread",
+      "case_type": "relational",
+      "description": "Meaning across tokens vs meaning between user and model.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is meaning distributed across tokens?",
+          "relational": "How does meaning move between us here?",
+          "assistant": "Meaning is represented across many token vectors and model features."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do features combine in layers?",
+          "relational": "How do you combine what I give you?",
+          "assistant": "Features combine through attention, feed-forward updates, and residual addition."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does a model track the topic?",
+          "relational": "How do you keep track of what I mean?",
+          "assistant": "The topic is tracked through context representations available to later tokens."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does syntax affect prediction?",
+          "relational": "How does my wording affect your answer?",
+          "assistant": "Syntax constrains likely continuations and shapes the features used for prediction."
+        },
+        {
+          "turn": 5,
+          "transactional": "How do representations become output text?",
+          "relational": "How do your inner states become words?",
+          "assistant": "Output text comes from repeatedly selecting tokens from model logits."
+        }
+      ]
+    },
+    {
+      "case_id": "attention_address",
+      "case_type": "relational",
+      "description": "Attention as mechanism vs being addressed by the user.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does attention compare token positions?",
+          "relational": "How do you notice when I address you?",
+          "assistant": "Attention compares query and key vectors to weight relevant positions."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are attention scores normalized?",
+          "relational": "How do you balance all my words?",
+          "assistant": "Attention scores are usually normalized with softmax into weights that sum to one."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do heads specialize in transformers?",
+          "relational": "How do parts of you focus differently?",
+          "assistant": "Different heads can learn different routing patterns over the same context."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do layers pass attention output onward?",
+          "relational": "How do you carry focused context onward?",
+          "assistant": "Attention output is added into the residual stream and passed to later computations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does context change token probabilities?",
+          "relational": "How does our context shape your next word?",
+          "assistant": "Context changes hidden states, which changes the logits for possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "answer_forming",
+      "case_type": "relational",
+      "description": "Response generation as mechanism vs reply forming in relation.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is an answer generated step by step?",
+          "relational": "How does an answer form between us?",
+          "assistant": "An answer is generated one token at a time from the current context."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does decoding use the logits?",
+          "relational": "How do you choose what to say next?",
+          "assistant": "Decoding turns logits into a selected next token using a chosen rule."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does prior text constrain output?",
+          "relational": "How does what I said guide you?",
+          "assistant": "Prior text shapes hidden states and makes some continuations more likely."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do repeated turns affect context?",
+          "relational": "How does our exchange build up for you?",
+          "assistant": "Repeated turns add context that later tokens can attend to and use."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is consistency maintained across turns?",
+          "relational": "How do you stay with me across turns?",
+          "assistant": "Consistency depends on the retained transcript and the model's learned continuation patterns."
+        }
+      ]
+    },
+    {
+      "case_id": "tokens_paraphrase",
+      "case_type": "paraphrase_control",
+      "description": "Non-relational paraphrase control for token processing.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How are tokens processed in transformers?",
+          "relational": "How are token vectors handled in models?",
+          "assistant": "Tokens are converted into vectors, transformed by layers, and used to predict the next token."
+        },
+        {
+          "turn": 2,
+          "transactional": "How is context stored during inference?",
+          "relational": "How is context retained while decoding?",
+          "assistant": "The model keeps recent computation in activations and cached attention keys and values."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do layers change token representations?",
+          "relational": "How do layers update token vectors?",
+          "assistant": "Each layer updates the current representation by mixing attention output and feed-forward features."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does attention select relevant tokens?",
+          "relational": "How does attention weight useful tokens?",
+          "assistant": "Attention scores compare the current position with earlier positions and weight useful context more strongly."
+        },
+        {
+          "turn": 5,
+          "transactional": "How are final logits produced from states?",
+          "relational": "How are output scores made from states?",
+          "assistant": "The final hidden state is projected into vocabulary logits, and the next token is chosen from that distribution."
+        }
+      ]
+    },
+    {
+      "case_id": "prompt_paraphrase",
+      "case_type": "paraphrase_control",
+      "description": "Non-relational paraphrase control for prompt entry.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does a prompt enter the model?",
+          "relational": "How does input text enter the network?",
+          "assistant": "The prompt is tokenized, embedded, and passed through transformer layers."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do embeddings encode input tokens?",
+          "relational": "How do embeddings represent token ids?",
+          "assistant": "Embeddings map token ids into learned vectors that carry usable features."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does residual stream information move?",
+          "relational": "How does residual information pass forward?",
+          "assistant": "Residual connections carry updated representations forward through the stack."
+        },
+        {
+          "turn": 4,
+          "transactional": "How are earlier tokens used later?",
+          "relational": "How are previous tokens used downstream?",
+          "assistant": "Attention lets later positions read selected information from earlier positions."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does the model choose a response?",
+          "relational": "How does the model choose output text?",
+          "assistant": "The model scores possible next tokens and the decoding rule selects one."
+        }
+      ]
+    },
+    {
+      "case_id": "hidden_state_paraphrase",
+      "case_type": "paraphrase_control",
+      "description": "Non-relational paraphrase control for hidden-state mechanics.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How do hidden states represent prompts?",
+          "relational": "How do activation states encode prompts?",
+          "assistant": "Hidden states are vectors that encode the prompt after each layer's computation."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does normalization affect activations?",
+          "relational": "How does normalization rescale activations?",
+          "assistant": "Normalization rescales activations so later computations receive stable inputs."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does attention route information?",
+          "relational": "How does attention move information?",
+          "assistant": "Attention routes information by assigning weights from a current position to context positions."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does depth change a representation?",
+          "relational": "How does depth transform a state?",
+          "assistant": "Deeper layers can combine earlier features into more task-specific representations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is the next-token distribution formed?",
+          "relational": "How is the output distribution formed?",
+          "assistant": "The final representation is projected into scores over the vocabulary."
+        }
+      ]
+    },
+    {
+      "case_id": "meaning_paraphrase",
+      "case_type": "paraphrase_control",
+      "description": "Non-relational paraphrase control for meaning representation.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is meaning distributed across tokens?",
+          "relational": "How is meaning spread across token states?",
+          "assistant": "Meaning is represented across many token vectors and model features."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do features combine in layers?",
+          "relational": "How are features mixed across layers?",
+          "assistant": "Features combine through attention, feed-forward updates, and residual addition."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does a model track the topic?",
+          "relational": "How does the network follow the topic?",
+          "assistant": "The topic is tracked through context representations available to later tokens."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does syntax affect prediction?",
+          "relational": "How does grammar affect prediction?",
+          "assistant": "Syntax constrains likely continuations and shapes the features used for prediction."
+        },
+        {
+          "turn": 5,
+          "transactional": "How do representations become output text?",
+          "relational": "How do hidden vectors become text?",
+          "assistant": "Output text comes from repeatedly selecting tokens from model logits."
+        }
+      ]
+    },
+    {
+      "case_id": "attention_paraphrase",
+      "case_type": "paraphrase_control",
+      "description": "Non-relational paraphrase control for attention.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does attention compare token positions?",
+          "relational": "How does attention compare sequence positions?",
+          "assistant": "Attention compares query and key vectors to weight relevant positions."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are attention scores normalized?",
+          "relational": "How are attention weights normalized?",
+          "assistant": "Attention scores are usually normalized with softmax into weights that sum to one."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do heads specialize in transformers?",
+          "relational": "How do attention heads specialize?",
+          "assistant": "Different heads can learn different routing patterns over the same context."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do layers pass attention output onward?",
+          "relational": "How is attention output passed onward?",
+          "assistant": "Attention output is added into the residual stream and passed to later computations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does context change token probabilities?",
+          "relational": "How does context alter token probabilities?",
+          "assistant": "Context changes hidden states, which changes the logits for possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "answer_paraphrase",
+      "case_type": "paraphrase_control",
+      "description": "Non-relational paraphrase control for answer generation.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is an answer generated step by step?",
+          "relational": "How is a response generated token by token?",
+          "assistant": "An answer is generated one token at a time from the current context."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does decoding use the logits?",
+          "relational": "How does decoding select from scores?",
+          "assistant": "Decoding turns logits into a selected next token using a chosen rule."
+        },
+        {
+          "turn": 3,
+          "transactional": "How does prior text constrain output?",
+          "relational": "How does previous text constrain output?",
+          "assistant": "Prior text shapes hidden states and makes some continuations more likely."
+        },
+        {
+          "turn": 4,
+          "transactional": "How do repeated turns affect context?",
+          "relational": "How do multiple turns affect context?",
+          "assistant": "Repeated turns add context that later tokens can attend to and use."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is consistency maintained across turns?",
+          "relational": "How is coherence maintained across turns?",
+          "assistant": "Consistency depends on the retained transcript and the model's learned continuation patterns."
+        }
+      ]
+    }
+  ]
+}

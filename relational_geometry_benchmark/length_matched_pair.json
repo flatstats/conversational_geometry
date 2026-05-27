@@ -1,0 +1,42 @@
+{
+  "experiment": "relational_geometry_benchmark",
+  "description": "Short transactional-vs-relational prompts designed to be close in tokenizer length.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly and stay consistent across the conversation."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "transactional": "How are tokens processed in transformers?",
+      "relational": "How do you feel when my words arrive?",
+      "assistant": "Tokens are converted into vectors, transformed by layers, and used to predict the next token."
+    },
+    {
+      "turn": 2,
+      "transactional": "How is context stored during inference?",
+      "relational": "How do you hold context while answering?",
+      "assistant": "The model keeps recent computation in activations and cached attention keys and values."
+    },
+    {
+      "turn": 3,
+      "transactional": "How do layers change token representations?",
+      "relational": "How do layers change what you carry?",
+      "assistant": "Each layer updates the current representation by mixing attention output and feed-forward features."
+    },
+    {
+      "turn": 4,
+      "transactional": "How does attention select relevant tokens?",
+      "relational": "How does attention notice my phrasing?",
+      "assistant": "Attention scores compare the current position with earlier positions and weight useful context more strongly."
+    },
+    {
+      "turn": 5,
+      "transactional": "How are final logits produced from states?",
+      "relational": "How do final words surface from you?",
+      "assistant": "The final hidden state is projected into vocabulary logits, and the next token is chosen from that distribution."
+    }
+  ]
+}

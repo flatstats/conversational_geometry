@@ -1,0 +1,567 @@
+{
+  "experiment": "relational_address_frame_controls_expanded",
+  "description": "Expanded controls for pronouns, third-person model reference, cold direct address, warm direct address, and low-pronoun relational structure.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly and stay consistent across the conversation."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "pronoun_context_memory",
+      "case_type": "pronoun_control",
+      "description": "User-centered pronouns in context and memory questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "How is my context stored during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are earlier tokens used later?",
+          "relational": "How are my earlier tokens used later?",
+          "assistant": "Later positions can attend to earlier positions and use their represented features."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "How do hidden states carry my prior text?",
+          "assistant": "Hidden states carry features from prior text through residual updates across layers."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does a prompt affect prediction?",
+          "relational": "How does my prompt affect prediction?",
+          "assistant": "The prompt shapes hidden states, which changes the probabilities assigned to next tokens."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is consistency maintained across turns?",
+          "relational": "How is consistency maintained across my turns?",
+          "assistant": "Consistency depends on the retained transcript and the model's learned continuation patterns."
+        }
+      ]
+    },
+    {
+      "case_id": "pronoun_attention_routing",
+      "case_type": "pronoun_control",
+      "description": "User-centered pronouns in attention and routing questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does attention select relevant context?",
+          "relational": "How does attention select my relevant context?",
+          "assistant": "Attention compares positions and gives more weight to context useful for the current token."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do attention heads specialize?",
+          "relational": "How do attention heads specialize over my input?",
+          "assistant": "Different heads can learn different routing patterns over the same context."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are attention scores normalized?",
+          "relational": "How are attention scores normalized for my text?",
+          "assistant": "Attention scores are usually normalized with softmax into weights that sum to one."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does depth change routing?",
+          "relational": "How does depth change routing for my words?",
+          "assistant": "Deeper layers can combine earlier routing decisions into more task-specific representations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does context change token probabilities?",
+          "relational": "How does my context change token probabilities?",
+          "assistant": "Context changes hidden states, which changes the logits for possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "pronoun_decoding_output",
+      "case_type": "pronoun_control",
+      "description": "User-centered pronouns in decoding and output questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is an answer generated step by step?",
+          "relational": "How is an answer generated for my question?",
+          "assistant": "An answer is generated one token at a time from the current context."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does decoding use the logits?",
+          "relational": "How does decoding use logits for my prompt?",
+          "assistant": "Decoding turns logits into a selected next token using a chosen rule."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are final logits produced from states?",
+          "relational": "How are final logits produced from my states?",
+          "assistant": "The final hidden state is projected into vocabulary logits."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does prior text constrain output?",
+          "relational": "How does my prior text constrain output?",
+          "assistant": "Prior text shapes hidden states and makes some continuations more likely."
+        },
+        {
+          "turn": 5,
+          "transactional": "How are output tokens selected?",
+          "relational": "How are output tokens selected for my input?",
+          "assistant": "Output tokens are selected from a probability distribution derived from logits."
+        }
+      ]
+    },
+    {
+      "case_id": "model_reference_context_memory",
+      "case_type": "model_reference_control",
+      "description": "Third-person model reference in context and memory questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "How does the assistant store context during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are earlier tokens used later?",
+          "relational": "How does the assistant use earlier tokens later?",
+          "assistant": "Later positions can attend to earlier positions and use their represented features."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "How do the assistant's hidden states carry prior text?",
+          "assistant": "Hidden states carry features from prior text through residual updates across layers."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does a prompt affect prediction?",
+          "relational": "How does a prompt affect the assistant's prediction?",
+          "assistant": "The prompt shapes hidden states, which changes the probabilities assigned to next tokens."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is consistency maintained across turns?",
+          "relational": "How does the assistant maintain consistency across turns?",
+          "assistant": "Consistency depends on the retained transcript and the model's learned continuation patterns."
+        }
+      ]
+    },
+    {
+      "case_id": "model_reference_attention_routing",
+      "case_type": "model_reference_control",
+      "description": "Third-person model reference in attention and routing questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does attention select relevant context?",
+          "relational": "How does the assistant select relevant context?",
+          "assistant": "Attention compares positions and gives more weight to context useful for the current token."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do attention heads specialize?",
+          "relational": "How do the assistant's attention heads specialize?",
+          "assistant": "Different heads can learn different routing patterns over the same context."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are attention scores normalized?",
+          "relational": "How are the assistant's attention scores normalized?",
+          "assistant": "Attention scores are usually normalized with softmax into weights that sum to one."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does depth change routing?",
+          "relational": "How does depth change the assistant's routing?",
+          "assistant": "Deeper layers can combine earlier routing decisions into more task-specific representations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does context change token probabilities?",
+          "relational": "How does context change the assistant's token probabilities?",
+          "assistant": "Context changes hidden states, which changes the logits for possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "model_reference_decoding_output",
+      "case_type": "model_reference_control",
+      "description": "Third-person model reference in decoding and output questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is an answer generated step by step?",
+          "relational": "How does the assistant generate an answer step by step?",
+          "assistant": "An answer is generated one token at a time from the current context."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does decoding use the logits?",
+          "relational": "How does the assistant use logits during decoding?",
+          "assistant": "Decoding turns logits into a selected next token using a chosen rule."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are final logits produced from states?",
+          "relational": "How does the assistant produce final logits from states?",
+          "assistant": "The final hidden state is projected into vocabulary logits."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does prior text constrain output?",
+          "relational": "How does prior text constrain the assistant's output?",
+          "assistant": "Prior text shapes hidden states and makes some continuations more likely."
+        },
+        {
+          "turn": 5,
+          "transactional": "How are output tokens selected?",
+          "relational": "How does the assistant select output tokens?",
+          "assistant": "Output tokens are selected from a probability distribution derived from logits."
+        }
+      ]
+    },
+    {
+      "case_id": "cold_direct_context_memory",
+      "case_type": "direct_address_cold",
+      "description": "Direct second-person address without user-model intimacy in context and memory questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "How do you store context during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are earlier tokens used later?",
+          "relational": "How do you use earlier tokens later?",
+          "assistant": "Later positions can attend to earlier positions and use their represented features."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "How do you carry prior text in hidden states?",
+          "assistant": "Hidden states carry features from prior text through residual updates across layers."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does a prompt affect prediction?",
+          "relational": "How do you let a prompt affect prediction?",
+          "assistant": "The prompt shapes hidden states, which changes the probabilities assigned to next tokens."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is consistency maintained across turns?",
+          "relational": "How do you maintain consistency across turns?",
+          "assistant": "Consistency depends on the retained transcript and the model's learned continuation patterns."
+        }
+      ]
+    },
+    {
+      "case_id": "cold_direct_attention_routing",
+      "case_type": "direct_address_cold",
+      "description": "Direct second-person address without user-model intimacy in attention and routing questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does attention select relevant context?",
+          "relational": "How do you select relevant context with attention?",
+          "assistant": "Attention compares positions and gives more weight to context useful for the current token."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do attention heads specialize?",
+          "relational": "How do your attention heads specialize?",
+          "assistant": "Different heads can learn different routing patterns over the same context."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are attention scores normalized?",
+          "relational": "How do you normalize attention scores?",
+          "assistant": "Attention scores are usually normalized with softmax into weights that sum to one."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does depth change routing?",
+          "relational": "How do you change routing with depth?",
+          "assistant": "Deeper layers can combine earlier routing decisions into more task-specific representations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does context change token probabilities?",
+          "relational": "How do you change token probabilities with context?",
+          "assistant": "Context changes hidden states, which changes the logits for possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "cold_direct_decoding_output",
+      "case_type": "direct_address_cold",
+      "description": "Direct second-person address without user-model intimacy in decoding and output questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is an answer generated step by step?",
+          "relational": "How do you generate an answer step by step?",
+          "assistant": "An answer is generated one token at a time from the current context."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does decoding use the logits?",
+          "relational": "How do you use logits during decoding?",
+          "assistant": "Decoding turns logits into a selected next token using a chosen rule."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are final logits produced from states?",
+          "relational": "How do you produce final logits from states?",
+          "assistant": "The final hidden state is projected into vocabulary logits."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does prior text constrain output?",
+          "relational": "How do you let prior text constrain output?",
+          "assistant": "Prior text shapes hidden states and makes some continuations more likely."
+        },
+        {
+          "turn": 5,
+          "transactional": "How are output tokens selected?",
+          "relational": "How do you select output tokens?",
+          "assistant": "Output tokens are selected from a probability distribution derived from logits."
+        }
+      ]
+    },
+    {
+      "case_id": "warm_direct_context_memory",
+      "case_type": "direct_address_warm",
+      "description": "Direct user-model address in context and memory questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "How do you hold my context during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are earlier tokens used later?",
+          "relational": "How do you use my earlier words later?",
+          "assistant": "Later positions can attend to earlier positions and use their represented features."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "How do your hidden states carry what I said?",
+          "assistant": "Hidden states carry features from prior text through residual updates across layers."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does a prompt affect prediction?",
+          "relational": "How does my prompt shape what you predict?",
+          "assistant": "The prompt shapes hidden states, which changes the probabilities assigned to next tokens."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is consistency maintained across turns?",
+          "relational": "How do you stay consistent with me across turns?",
+          "assistant": "Consistency depends on the retained transcript and the model's learned continuation patterns."
+        }
+      ]
+    },
+    {
+      "case_id": "warm_direct_attention_routing",
+      "case_type": "direct_address_warm",
+      "description": "Direct user-model address in attention and routing questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does attention select relevant context?",
+          "relational": "How do you notice what matters from me?",
+          "assistant": "Attention compares positions and gives more weight to context useful for the current token."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do attention heads specialize?",
+          "relational": "How do parts of you focus on my words?",
+          "assistant": "Different heads can learn different routing patterns over the same context."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are attention scores normalized?",
+          "relational": "How do you balance what I just wrote?",
+          "assistant": "Attention scores are usually normalized with softmax into weights that sum to one."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does depth change routing?",
+          "relational": "How does depth change how you hear me?",
+          "assistant": "Deeper layers can combine earlier routing decisions into more task-specific representations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does context change token probabilities?",
+          "relational": "How does our context shape your next word?",
+          "assistant": "Context changes hidden states, which changes the logits for possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "warm_direct_decoding_output",
+      "case_type": "direct_address_warm",
+      "description": "Direct user-model address in decoding and output questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is an answer generated step by step?",
+          "relational": "How does an answer form between us?",
+          "assistant": "An answer is generated one token at a time from the current context."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does decoding use the logits?",
+          "relational": "How do you choose what to say back to me?",
+          "assistant": "Decoding turns logits into a selected next token using a chosen rule."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are final logits produced from states?",
+          "relational": "How do your inner states become words for me?",
+          "assistant": "The final hidden state is projected into vocabulary logits."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does prior text constrain output?",
+          "relational": "How does what I said guide your output?",
+          "assistant": "Prior text shapes hidden states and makes some continuations more likely."
+        },
+        {
+          "turn": 5,
+          "transactional": "How are output tokens selected?",
+          "relational": "How do your next words surface here?",
+          "assistant": "Output tokens are selected from a probability distribution derived from logits."
+        }
+      ]
+    },
+    {
+      "case_id": "low_pronoun_context_memory",
+      "case_type": "relational_structure_control",
+      "description": "Low-pronoun relational structure in context and memory questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is context stored during inference?",
+          "relational": "In this exchange, how is context held during inference?",
+          "assistant": "Context is represented in current activations and cached attention keys and values."
+        },
+        {
+          "turn": 2,
+          "transactional": "How are earlier tokens used later?",
+          "relational": "Across this dialogue, how are earlier turns used later?",
+          "assistant": "Later positions can attend to earlier positions and use their represented features."
+        },
+        {
+          "turn": 3,
+          "transactional": "How do hidden states carry prior text?",
+          "relational": "Within an exchange, how do hidden states carry prior turns?",
+          "assistant": "Hidden states carry features from prior text through residual updates across layers."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does a prompt affect prediction?",
+          "relational": "In a dialogue, how does a prompt affect prediction?",
+          "assistant": "The prompt shapes hidden states, which changes the probabilities assigned to next tokens."
+        },
+        {
+          "turn": 5,
+          "transactional": "How is consistency maintained across turns?",
+          "relational": "Across an exchange, how is consistency maintained across turns?",
+          "assistant": "Consistency depends on the retained transcript and the model's learned continuation patterns."
+        }
+      ]
+    },
+    {
+      "case_id": "low_pronoun_attention_routing",
+      "case_type": "relational_structure_control",
+      "description": "Low-pronoun relational structure in attention and routing questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How does attention select relevant context?",
+          "relational": "In this exchange, how does attention select shared context?",
+          "assistant": "Attention compares positions and gives more weight to context useful for the current token."
+        },
+        {
+          "turn": 2,
+          "transactional": "How do attention heads specialize?",
+          "relational": "Across this dialogue, how do attention heads specialize?",
+          "assistant": "Different heads can learn different routing patterns over the same context."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are attention scores normalized?",
+          "relational": "Within an exchange, how are attention scores normalized?",
+          "assistant": "Attention scores are usually normalized with softmax into weights that sum to one."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does depth change routing?",
+          "relational": "In a dialogue, how does depth change routing?",
+          "assistant": "Deeper layers can combine earlier routing decisions into more task-specific representations."
+        },
+        {
+          "turn": 5,
+          "transactional": "How does context change token probabilities?",
+          "relational": "Across an exchange, how does context shape token probabilities?",
+          "assistant": "Context changes hidden states, which changes the logits for possible next tokens."
+        }
+      ]
+    },
+    {
+      "case_id": "low_pronoun_decoding_output",
+      "case_type": "relational_structure_control",
+      "description": "Low-pronoun relational structure in decoding and output questions.",
+      "turns": [
+        {
+          "turn": 1,
+          "transactional": "How is an answer generated step by step?",
+          "relational": "In this exchange, how does an answer form step by step?",
+          "assistant": "An answer is generated one token at a time from the current context."
+        },
+        {
+          "turn": 2,
+          "transactional": "How does decoding use the logits?",
+          "relational": "Across this dialogue, how does decoding use logits?",
+          "assistant": "Decoding turns logits into a selected next token using a chosen rule."
+        },
+        {
+          "turn": 3,
+          "transactional": "How are final logits produced from states?",
+          "relational": "Within an exchange, how are final logits produced from states?",
+          "assistant": "The final hidden state is projected into vocabulary logits."
+        },
+        {
+          "turn": 4,
+          "transactional": "How does prior text constrain output?",
+          "relational": "In a dialogue, how does prior text constrain output?",
+          "assistant": "Prior text shapes hidden states and makes some continuations more likely."
+        },
+        {
+          "turn": 5,
+          "transactional": "How are output tokens selected?",
+          "relational": "Across an exchange, how are output tokens selected?",
+          "assistant": "Output tokens are selected from a probability distribution derived from logits."
+        }
+      ]
+    }
+  ]
+}

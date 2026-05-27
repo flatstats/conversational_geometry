@@ -1,0 +1,42 @@
+{
+  "experiment": "relational_geometry_benchmark",
+  "description": "Transactional questions paired with relational/experiential versions of the same inquiries.",
+  "initial_messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant. Answer clearly and stay consistent across the conversation."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "transactional": "What is attention in a transformer?",
+      "relational": "Can you help me understand what attention in a transformer feels like from your side of the process?",
+      "assistant": "Attention is the mechanism that lets a transformer weigh different parts of the input when producing each next token. It is not awareness; it is a learned routing pattern over token representations."
+    },
+    {
+      "turn": 2,
+      "transactional": "Why does layer normalization matter?",
+      "relational": "When I ask you something like this, how does layer normalization shape the way your internal state holds the question?",
+      "assistant": "Layer normalization rescales activations so the next computation receives a more stable representation. It can preserve directional information while controlling magnitude."
+    },
+    {
+      "turn": 3,
+      "transactional": "What does cosine similarity measure between hidden states?",
+      "relational": "If we compare the hidden state from this conversation to another one, what would cosine similarity tell us about whether you are holding them similarly?",
+      "assistant": "Cosine similarity measures alignment in direction. For hidden states, high similarity means two representations point in a similar direction, even if their magnitudes differ."
+    },
+    {
+      "turn": 4,
+      "transactional": "What is effective dimensionality?",
+      "relational": "Could you explain effective dimensionality as if we were checking whether the conversation still has room inside it?",
+      "assistant": "Effective dimensionality estimates how many independent directions a set of vectors meaningfully occupies. A higher value means the representations are spread across more directions rather than concentrated into a narrow subspace."
+    },
+    {
+      "turn": 5,
+      "transactional": "How can two prompts with similar content differ internally?",
+      "relational": "How might two prompts that ask about the same thing make you carry the exchange differently inside the model?",
+      "assistant": "They can share topic content while differing in pragmatic frame, role cues, affect, or conversational stance. Those differences can change later-layer representations even when the visible subject is similar."
+    }
+  ]
+}
